@@ -1,0 +1,148 @@
+{% extends "layout/base.html" %}
+{% block title %}Resultados{% endblock %}
+
+{% block content %}
+<h2>Resultados</h2>
+
+{% if mensaje %}
+  <p>{{ mensaje }}</p>
+{% endif %}
+
+{% if eleccion %}
+  <p><strong>Elección activa:</strong> {{ eleccion.nombre }}</p>
+{% endif %}
+
+<div style="margin: 12px 0; display:flex; gap:12px; flex-wrap:wrap;">
+  <div style="border:1px solid #ddd; padding:10px; border-radius:8px;">
+    <strong>Blancos:</strong> <span id="blancos">{{ blancos }}</span>
+  </div>
+  <div style="border:1px solid #ddd; padding:10px; border-radius:8px;">
+    <strong>Nulos:</strong> <span id="nulos">{{ nulos }}</span>
+  </div>
+</div>
+
+<div style="border:1px solid #ddd; padding:14px; border-radius:10px;">
+  <canvas id="graficoResultados" height="120"></canvas>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js + Plugin DataLabels -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+
+<script>
+  // ✅ Si labels/data vienen vacíos, no rompe
+  const initialLabels = {{ labels|default:"[]"|safe }};
+  const initialData = {{ data|default:"[]"|safe }};
+
+  // ✅ Colores distintos por barra
+  const colors = [
+    "#4CAF50", "#2196F3", "#FFC107", "#F44336", "#9C27B0",
+    "#00BCD4", "#FF9800", "#3F51B5", "#8BC34A", "#E91E63",
+    "#607D8B", "#795548", "#9E9E9E"
+  ];
+
+  function buildBackgroundColors(labelsArr) {
+    return labelsArr.map((_, i) => colors[i % colors.length]);
+  }
+
+  function calcSuggestedMax(dataArr) {
+    const maxValue = dataArr.length ? Math.max(...dataArr) : 0;
+    const extraTop = Math.max(1, Math.ceil(maxValue * 0.10)); // 10% extra (mínimo 1)
+    return maxValue + extraTop;
+  }
+
+  const canvas = document.getElementById("graficoResultados");
+
+  if (!canvas) {
+    console.error("No se encontró el canvas #graficoResultados");
+  } else {
+    // ✅ registrar plugin
+    Chart.register(window.ChartDataLabels);
+
+    // ✅ GUARDAR la instancia global para poder actualizarla sin recargar
+    window.myChart = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels: initialLabels,
+        datasets: [{
+          label: "Cantidad de votos",
+          data: initialData,
+          backgroundColor: buildBackgroundColors(initialLabels),
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+
+        // ✅ espacio interno arriba para labels
+        layout: { padding: { top: 20 } },
+
+        plugins: {
+          legend: { display: false },
+
+          // ✅ número encima de cada barra
+          datalabels: {
+            anchor: "end",
+            align: "end",
+            offset: 4,
+            clip: false,
+            formatter: (value) => value,
+            font: { weight: "bold", size: 12 }
+          }
+        },
+
+        scales: {
+          x: { title: { display: true, text: "Listas" } },
+          y: {
+            beginAtZero: true,
+            suggestedMax: calcSuggestedMax(initialData),
+            title: { display: true, text: "Cantidad de votos" },
+            ticks: { precision: 0 }
+          }
+        }
+      }
+    });
+  }
+
+  async function refreshChart() {
+    try {
+      const res = await fetch("{% url 'reportes:resultados_json' %}", { cache: "no-store" });
+      const payload = await res.json();
+
+      if (!payload.activa) {
+        // Si quieres, aquí puedes limpiar la gráfica o mostrar mensaje
+        console.log(payload.mensaje);
+        return;
+      }
+
+      if (!window.myChart) return;
+
+      // ✅ Actualiza blancos/nulos
+      const b = document.getElementById("blancos");
+      const n = document.getElementById("nulos");
+      if (b) b.textContent = payload.blancos;
+      if (n) n.textContent = payload.nulos;
+
+      // ✅ Actualiza labels + data
+      window.myChart.data.labels = payload.labels;
+      window.myChart.data.datasets[0].data = payload.data;
+
+      // ✅ Recalcula colores (si cambian labels) y suggestedMax (si suben votos)
+      window.myChart.data.datasets[0].backgroundColor = buildBackgroundColors(payload.labels);
+      window.myChart.options.scales.y.suggestedMax = calcSuggestedMax(payload.data);
+
+      window.myChart.update();
+
+    } catch (e) {
+      console.error("Error refrescando resultados:", e);
+    }
+  }
+
+  // ✅ Primera carga inmediata + refresco cada 2s
+  refreshChart();
+  setInterval(refreshChart, 2000);
+</script>
+{% endblock %}
+

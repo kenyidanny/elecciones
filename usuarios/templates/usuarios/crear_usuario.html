@@ -1,0 +1,130 @@
+{% extends "layout/base.html" %}
+{% block title %}Crear usuario{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+
+    <div class="auth-header">
+      <h2>Crear nuevo usuario</h2>
+      <p>Complete los datos del usuario</p>
+    </div>
+
+    <form method="post" class="auth-form" id="formCrearUsuario">
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div class="auth-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+          {{ field }}
+
+          {# ✅ mensaje vivo solo para cédula #}
+          {% if field.name == "cedula" %}
+            <div id="cedulaFeedback" class="field-feedback" style="display:none;"></div>
+          {% endif %}
+
+          {% if field.errors %}
+            <div class="auth-alert">
+              {{ field.errors|striptags }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="auth-btn" id="btnCrearUsuario">
+        Crear usuario
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function(){
+  const cedulaInput = document.getElementById("id_cedula");
+  const feedback = document.getElementById("cedulaFeedback");
+  const btn = document.getElementById("btnCrearUsuario");
+
+  if (!cedulaInput) return;
+
+  function setFeedback(ok, msg){
+    if (!feedback) return;
+    feedback.style.display = "block";
+    feedback.textContent = msg;
+    feedback.className = "field-feedback " + (ok ? "ok" : "bad");
+  }
+
+  async function validarCedulaEnVivo(){
+    const cedula = (cedulaInput.value || "").trim();
+
+    // Solo valida cuando tenga exactamente 10 dígitos
+    if (cedula.length < 10) {
+      if (feedback) feedback.style.display = "none";
+      btn.disabled = false;
+      return;
+    }
+
+    if (cedula.length > 10) {
+      setFeedback(false, "La cédula debe tener 10 dígitos.");
+      btn.disabled = true;
+      return;
+    }
+
+    if (!/^\d{10}$/.test(cedula)) {
+      setFeedback(false, "Solo números (10 dígitos).");
+      btn.disabled = true;
+      return;
+    }
+
+    try{
+      const url = "{% url 'usuarios:validar_cedula' %}" + "?cedula=" + encodeURIComponent(cedula);
+      const res = await fetch(url, { cache: "no-store" });
+      const data = await res.json();
+
+      setFeedback(data.valida, data.mensaje);
+      btn.disabled = !data.valida;
+    }catch(e){
+      console.error(e);
+      setFeedback(false, "No se pudo validar la cédula (error de red).");
+      btn.disabled = true;
+    }
+  }
+
+  // Validar cuando llegue al 10mo dígito y en pegado
+  cedulaInput.addEventListener("input", validarCedulaEnVivo);
+})();
+</script>
+
+<script>
+(function(){
+  function normalizarNombre(input){
+    input.addEventListener("input", () => {
+      // MAYÚSCULAS
+      let v = input.value.toUpperCase();
+
+      // Permite letras, acentos, Ñ y espacios
+      v = v.replace(/[^A-ZÁÉÍÓÚÑ\s]/g, "");
+
+      // Evita múltiples espacios seguidos
+      v = v.replace(/\s{2,}/g, " ");
+
+      // Evita espacio inicial
+      v = v.replace(/^\s+/g, "");
+
+      input.value = v;
+    });
+  }
+
+  const nombres = document.getElementById("id_first_name");
+  const apellidos = document.getElementById("id_last_name");
+
+  if (nombres) normalizarNombre(nombres);
+  if (apellidos) normalizarNombre(apellidos);
+})();
+</script>
+
+{% endblock %}
+

@@ -1,0 +1,50 @@
+{% extends "layout/base.html" %}
+{% block title %}Votar{% endblock %}
+
+{% block content %}
+<h2>Elección</h2>
+
+{% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+
+  <h3>Listas disponibles</h3>
+
+  {% for lista in listas %}
+    <div style="border:1px solid #ccc; padding:12px; margin-bottom:10px; border-radius:8px;">
+      <label style="display:flex; gap:10px; align-items:center;">
+        <input type="radio" name="opcion" value="LISTA_{{ lista.id }}" required>
+        <strong>{{ lista.nombre }}</strong>
+      </label>
+
+      <ul style="margin-top:10px;">
+        {% for candidato in lista.candidatos.all %}
+          <li>{{ candidato.get_cargo_display }} - {{ candidato.nombres }} {{ candidato.apellidos }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% empty %}
+    <p>No hay listas con candidatos.</p>
+  {% endfor %}
+
+  <!-- ✅ Voto Blanco / Nulo -->
+  <div style="border:1px solid #ddd; padding:12px; margin-bottom:10px; border-radius:8px;">
+    <label style="display:flex; gap:10px; align-items:center;">
+      <input type="radio" name="opcion" value="BLANCO" required>
+      <strong>Voto Blanco</strong>
+    </label>
+  </div>
+
+  <div style="border:1px solid #ddd; padding:12px; margin-bottom:18px; border-radius:8px;">
+    <label style="display:flex; gap:10px; align-items:center;">
+      <input type="radio" name="opcion" value="NULO" required>
+      <strong>Voto Nulo</strong>
+    </label>
+  </div>
+
+  <button type="submit">Emitir voto</button>
+</form>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "layout/base.html" %}
+{% block title %}Cambiar contraseña{% endblock %}
+
+{% block content %}
+<div class="pw-wrap">
+  <div class="pw-card">
+    <div class="pw-header">
+      <h2 class="pw-title">Cambiar contraseña</h2>
+      <p class="pw-subtitle">Actualiza tu clave de acceso de forma segura.</p>
+    </div>
+
+    {% if messages %}
+      <div class="pw-messages">
+        {% for message in messages %}
+          <div class="pw-alert pw-alert--{{ message.tags|default:'info' }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" novalidate class="pw-form">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="pw-alert pw-alert--error">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="pw-field">
+          <label class="pw-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+          {{ field }}
+
+          {% if field.help_text %}
+            <small class="pw-help">{{ field.help_text|safe }}</small>
+          {% endif %}
+
+          {% if field.errors %}
+            <ul class="pw-errors">
+              {% for error in field.errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="pw-btn pw-btn--primary">
+        Guardar nueva contraseña
+      </button>
+
+      <div class="pw-foot">
+        <a class="pw-link" href="{% url 'candidatos:listas' %}">Volver al inicio</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

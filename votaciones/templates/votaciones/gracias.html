@@ -1,0 +1,21 @@
+<!-- TEMPLATE_ACTIVO: votaciones/gracias.html -->
+{% extends "layout/base.html" %}
+{% block title %}Gracias{% endblock %}
+
+{% block content %}
+  <div class="gracias-page">
+    <h2>¡Gracias por votar!</h2>
+
+    {% if eleccion %}
+      <p><strong>Elección:</strong> {{ eleccion.nombre }}</p>
+    {% endif %}
+
+    <p>Tu voto fue registrado correctamente.</p>
+
+    {% if mostrar_boton_certificado %}
+      <a href="{% url 'certificados:mi_certificado_pdf' %}" class="btn-certificado">
+        Generar certificado
+      </a>
+    {% endif %}
+  </div>
+{% endblock %}

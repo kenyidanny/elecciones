@@ -1,0 +1,29 @@
+{% extends "layout/base.html" %}
+{% block title %}Importar usuarios{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>Importación de usuarios</h2>
+      <p>Sube un Excel (.xlsx) con columnas: username, first_name, last_name, email, cedula, telefono, grupo</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="auth-form">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="auth-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p style="margin:6px 0; color:#6b7280; font-size:13px;">{{ field.help_text }}</p>{% endif %}
+          {% if field.errors %}
+            <div class="auth-alert">{{ field.errors|striptags }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="auth-btn">Validar Excel</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

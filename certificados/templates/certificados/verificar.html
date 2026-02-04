@@ -1,0 +1,21 @@
+{% extends "layout/base.html" %}
+{% block title %}Verificar certificado{% endblock %}
+
+{% block content %}
+<h2>Verificar certificado</h2>
+
+<form method="post">
+  {% csrf_token %}
+  <label>Código (5 dígitos):</label>
+  <input type="text" name="codigo" maxlength="5" value="{{ codigo }}" required>
+  <button type="submit">Verificar</button>
+</form>
+
+{% if resultado == "VALIDO" %}
+  <p style="margin-top:12px; color:green;"><strong>VÁLIDO:</strong> el código existe y corresponde a un sufragio registrado.</p>
+{% elif resultado == "NO_EXISTE" %}
+  <p style="margin-top:12px; color:red;"><strong>NO VÁLIDO:</strong> el código no existe.</p>
+{% elif resultado == "FORMATO_INVALIDO" %}
+  <p style="margin-top:12px; color:orange;"><strong>Formato inválido:</strong> ingresa exactamente 5 dígitos.</p>
+{% endif %}
+{% endblock %}

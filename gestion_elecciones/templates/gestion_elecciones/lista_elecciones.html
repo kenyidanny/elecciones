@@ -1,0 +1,68 @@
+{% extends "layout/base.html" %}
+{% block title %}Gestión de elecciones{% endblock %}
+{% block body_class %}page-gestion-elecciones{% endblock %}
+
+{% block content %}
+  <div class="ge-header">
+    <h2 class="ge-title">Gestión de elecciones</h2>
+  </div>
+
+  <div class="ge-table-card">
+    <table id="tabla-elecciones" class="display ge-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Elección</th>
+          <th>Activa</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in elecciones %}
+          <tr>
+            <td>{{ e.id }}</td>
+            <td>{{ e.nombre }}</td>
+            <td>
+              {% if e.activa %}
+                <span class="ge-badge ge-badge--ok">ACTIVA</span>
+              {% else %}
+                <span class="ge-badge ge-badge--off">CERRADA</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if e.activa %}
+                <form method="post"
+                      action="{% url 'gestion_elecciones:cerrar_reporte' e.id %}"
+                      class="ge-action-form"
+                      onsubmit="return confirm('¿Seguro que deseas cerrar esta elección y generar el reporte PDF?');">
+                  {% csrf_token %}
+                  <button type="submit" class="ge-btn ge-btn--danger">
+                    Cerrar y generar PDF
+                  </button>
+                </form>
+              {% else %}
+                <span class="ge-muted">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script>
+    $(function () {
+      $("#tabla-elecciones").DataTable({
+        pageLength: 10,
+        order: [[1, "asc"]], // ordena por nombre de elección
+        language: {
+          url: "https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json"
+        }
+      });
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "layout/base.html" %}
+{% block title %}Crear elección{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>Crear elección</h2>
+      <p>Define el nombre y si estará activa</p>
+    </div>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div class="auth-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="auth-alert">{{ field.errors|striptags }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="auth-btn">Guardar elección</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

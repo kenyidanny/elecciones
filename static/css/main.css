@@ -1,0 +1,1388 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 15px 30px;
+}
+
+.main {
+    padding: 30px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #2563eb;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+.lista-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.lista-card input[type="radio"] {
+    margin-right: 10px;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+nav {
+    background-color: #1f2933;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 15px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #374151;
+}
+
+nav a:active {
+    background-color: #4b5563;
+}
+
+
+
+/* ==========================
+   BOTÓN LOGOUT (CRÍTICO)
+========================== */
+
+.nav-logout {
+    background-color: #dc2626;        /* rojo elegante */
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Hover */
+.nav-logout:hover {
+    background-color: #b91c1c;
+    transform: scale(1.05);
+}
+
+/* Focus (accesibilidad) */
+.nav-logout:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.4);
+}
+
+/* Active (click) */
+.nav-logout:active {
+    transform: scale(0.95);
+}
+
+
+/* ==========================
+   LOGIN (AUTH)
+========================== */
+
+.auth-wrap {
+    min-height: calc(100vh - 160px); /* header + nav aprox */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 10px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    padding: 24px;
+}
+
+.auth-header h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #111827;
+}
+
+.auth-header p {
+    margin: 8px 0 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.auth-alert {
+    margin-top: 16px;
+    padding: 10px 12px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.auth-form {
+    margin-top: 18px;
+}
+
+.auth-field {
+    margin-bottom: 14px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #374151;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-field input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.auth-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.auth-btn:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+}
+
+.auth-btn:active {
+    transform: translateY(0);
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header {
+    background-color: #1f2937;
+    color: white;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.welcome {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+
+
+
+/* ==========================
+   MESSAGES
+========================== */
+
+.messages {
+    margin: 15px auto;
+    max-width: 900px;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.alert-error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background-color: #edf7ed;
+    color: #1b5e20;
+    border: 1px solid #c3e6cb;
+}
+
+/* =========================
+   FOOTER (base.html)
+   ========================= */
+.site-footer{
+  margin-top: 24px;
+  border-top: 1px solid #e6e6e6;
+  background: #fafafa;
+  color: #444;
+  font-size: 13px;
+}
+
+.site-footer__inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-footer__center{
+  justify-content: center;   /* ✅ CENTRADO */
+}
+
+.site-footer__sep{
+  color: #999;
+}
+
+.site-footer{
+  background: #1f2937;
+  color: #e5e7eb;
+  border-top: 1px solid #374151;
+}
+
+.site-footer__sep{
+  color: #9ca3af;
+}
+
+/* =========================
+   LAYOUT: footer siempre abajo
+   ========================= */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empuja el footer al final */
+.main {
+  flex: 1;
+}
+
+
+.btn-certificado{
+  display: inline-block;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.btn-certificado:hover{
+  background: #1e40af;
+}
+
+/* =========================
+   Página Gracias (centrado real)
+   ========================= */
+.gracias-page{
+  max-width: 420px;
+  margin: 40px auto;        /* 👈 esto es la clave */
+  text-align: center;
+}
+
+.gracias-page h2{
+  margin-bottom: 14px;
+}
+
+.gracias-page p{
+  margin: 6px 0;
+}
+
+.gracias-page .btn-certificado{
+  margin-top: 18px;
+}
+
+
+/* =========================
+   Formularios generales
+   ========================= */
+.auth-field input,
+.auth-field select,
+.auth-field textarea {
+  width: 100%;
+}
+
+
+/* Feedback validación cédula */
+.field-feedback{
+  margin-top: 6px;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.field-feedback.ok{
+  background: #edf7ed;
+  border-color: #c3e6cb;
+  color: #1b5e20;
+}
+
+.field-feedback.bad{
+  background: #fdecea;
+  border-color: #f5c6cb;
+  color: #b71c1c;
+}
+
+/* Asegurar ancho en campos */
+.auth-field input,
+.auth-field select,
+.auth-field textarea {
+  width: 100%;
+}
+
+
+/* ====== Cambiar clave (cuentas) ====== */
+.pw-wrap{
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.pw-card{
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.06);
+  padding: 26px;
+}
+
+.pw-header{
+  margin-bottom: 18px;
+}
+
+.pw-title{
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  text-align: center;
+}
+
+.pw-subtitle{
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.pw-form{
+  margin-top: 16px;
+}
+
+.pw-field{
+  margin-bottom: 14px;
+}
+
+.pw-label{
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #374151;
+}
+
+/* Los inputs que renderiza Django */
+.pw-form input[type="password"],
+.pw-form input[type="text"],
+.pw-form input[type="email"]{
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  transition: border .15s, box-shadow .15s;
+}
+
+.pw-form input:focus{
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+.pw-help{
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.pw-errors{
+  margin: 8px 0 0 0;
+  padding-left: 18px;
+  color: #b91c1c;
+  font-size: 12.5px;
+}
+
+.pw-messages{
+  margin-bottom: 12px;
+}
+
+.pw-alert{
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.pw-alert--success{
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.pw-alert--error{
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.pw-alert--warning{
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.pw-alert--info{
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+.pw-btn{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .05s, opacity .15s;
+}
+
+.pw-btn:active{
+  transform: translateY(1px);
+}
+
+.pw-btn--primary{
+  background: #2563eb;
+  color: #fff;
+}
+
+.pw-btn--primary:hover{
+  opacity: .95;
+}
+
+.pw-foot{
+  margin-top: 14px;
+  text-align: center;
+}
+
+.pw-link{
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.pw-link:hover{
+  text-decoration: underline;
+}
+
+/* =========================
+   LINK "VOLVER AL INICIO"
+   ========================= */
+
+.pw-foot {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.pw-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 10px 16px;
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+
+  transition: all .15s ease;
+}
+
+.pw-link:hover {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+.pw-link:active {
+  transform: translateY(1px);
+}
+
+
+/* =========================
+   DataTables Usuarios
+========================== */
+.dt-table{
+  width: 100%;
+  background: #fff;
+}
+
+.dt-actions{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dt-inline-form{
+  display: inline;
+  margin: 0;
+}
+
+.dt-btn{
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+}
+
+.dt-btn-edit{
+  background: #2563eb;
+  color: #fff;
+}
+
+.dt-btn-edit:hover{
+  background: #1e40af;
+}
+
+.dt-btn-del{
+  background: #dc2626;
+  color: #fff;
+}
+
+.dt-btn-del:hover{
+  background: #b91c1c;
+}
+
+/* =========================
+   DataTables layout ancho
+========================== */
+
+
+.dt-wrapper{
+    width: 100%;
+    max-width: 1300px;     /* ancho visual correcto */
+    margin: 0 auto;        /* centrado */
+}
+
+/* Forzar que DataTables use todo el ancho */
+table.dataTable{
+    width: 100% !important;
+}
+
+
+/* Mejorar encabezados */
+table.dataTable thead th{
+    background-color: #f3f4f6;
+    font-weight: 700;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+/* Celdas más limpias */
+table.dataTable tbody td{
+    vertical-align: middle;
+    padding: 10px 8px;
+}
+
+/* Acciones alineadas */
+.dt-actions{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* =========================
+   CONTAINER ANCHO SOLO PARA PÁGINAS QUE LO PIDAN
+========================== */
+.container.container--wide{
+  max-width: 1300px; /* ajusta a 1200/1400 si quieres */
+}
+
+/* =========================
+   DataTables - Alinear y cuadrar layout
+========================== */
+.dt-wrapper{
+  width: 100%;
+  display: block;
+}
+
+/* DataTables v1/v2 wrappers */
+.dt-wrapper .dataTables_wrapper,
+.dt-wrapper .dt-container{
+  width: 100%;
+}
+
+/* Fuerza tabla a ocupar todo el ancho disponible */
+.dt-wrapper table.dataTable{
+  width: 100% !important;
+}
+
+/* Encabezados y celdas más “pro” */
+.dt-wrapper table.dataTable thead th{
+  background: #f3f4f6;
+  font-weight: 700;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.dt-wrapper table.dataTable tbody td{
+  vertical-align: middle;
+}
+
+/* Controles superiores (Mostrar / Buscar) bien alineados */
+.dt-wrapper .dt-layout-row,
+.dt-wrapper .dataTables_wrapper .dataTables_length,
+.dt-wrapper .dataTables_wrapper .dataTables_filter{
+  margin-bottom: 10px;
+}
+
+/* DataTables v2: layout flex */
+.dt-wrapper .dt-layout-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Acciones */
+.dt-actions{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* =========================
+   Page header (título + acciones)
+========================== */
+.page-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.page-header h2{
+  margin: 0;
+}
+
+/* Acciones a la derecha */
+.page-header__actions{
+  display: flex;
+  gap: 10px;
+}
+
+/* =========================
+   Botones genéricos
+========================== */
+.btn{
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Azul – Crear usuario */
+.btn-primary{
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover{
+  background-color: #1e40af;
+  transform: translateY(-1px);
+}
+
+/* Verde – Importar Excel */
+.btn-success{
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.btn-success:hover{
+  background-color: #15803d;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   IMPORTACIÓN USUARIOS - PREVIEW TABLE
+========================== */
+
+.preview-summary{
+  margin: 10px 0 14px 0;
+  color: #374151;
+}
+
+.import-alert{
+  max-width: 900px;
+}
+
+/* Card de tabla */
+.preview-table-card{
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden; /* mantiene bordes redondeados */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Tabla base */
+.preview-table{
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* evita desbordes por textos largos */
+}
+
+/* Encabezado */
+.preview-table thead th{
+  background: #1f2937; /* alineado a tu header */
+  color: #ffffff;
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid #0f172a;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+/* Celdas con líneas visibles */
+.preview-table td{
+  padding: 10px 10px;
+  border-bottom: 1px solid #e8eef5; /* línea pastel */
+  border-right: 1px solid #eef2f7;  /* líneas verticales suaves */
+  font-size: 13.5px;
+  color: #111827;
+  vertical-align: top;
+
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Quitar línea derecha final */
+.preview-table td:last-child,
+.preview-table thead th:last-child{
+  border-right: none;
+}
+
+/* Zebra pastel */
+.preview-table tbody tr:nth-child(odd){
+  background: #f8fafc; /* pastel gris */
+}
+.preview-table tbody tr:nth-child(even){
+  background: #eef6ff; /* pastel azul */
+}
+
+/* Hover suave */
+.preview-table tbody tr:hover{
+  background: #eaf2ff;
+}
+
+/* Centrados */
+.cell-center{
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Email o campos largos */
+.cell-wrap{
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* fila con error: borde izquierda sutil */
+.preview-table tbody tr.row-bad{
+  box-shadow: inset 4px 0 0 rgba(220,38,38,0.45);
+}
+
+/* etiquetas */
+.preview-muted{
+  color: #6b7280;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* badges */
+.badge{
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-ok{
+  background: rgba(34,197,94,0.15);
+  color: #166534;
+  border: 1px solid rgba(34,197,94,0.35);
+}
+
+.badge-bad{
+  background: rgba(239,68,68,0.12);
+  color: #7f1d1d;
+  border: 1px solid rgba(239,68,68,0.30);
+}
+
+/* acciones */
+.preview-actions{
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.preview-confirm{
+  max-width: 260px;
+}
+
+/* Botón secundario */
+.btn.btn-secondary{
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #6b7280;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn.btn-secondary:hover{
+  background: #4b5563;
+}
+
+
+/* =========================
+   PREVIEW IMPORTACIÓN - UNA SOLA LÍNEA (SIN ELLIPSIS)
+========================== */
+
+/* Contenedor MÁS ANCHO solo para preview */
+.preview-table-card{
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: visible;           /* ✅ permite crecer */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Tabla puede crecer lo que necesite */
+.preview-table{
+  width: max-content;          /* ✅ CLAVE: se agranda según contenido */
+  min-width: 100%;             /* al menos ocupa el ancho visible */
+  border-collapse: collapse;
+  table-layout: auto;          /* ✅ columnas se adaptan al texto */
+}
+
+/* Encabezado */
+.preview-table thead th{
+  background: #1f2937;
+  color: #ffffff;
+  text-align: left;
+  padding: 14px 14px;
+  border-bottom: 1px solid #0f172a;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;         /* ✅ una sola línea */
+}
+
+/* Celdas */
+.preview-table td{
+  padding: 14px 14px;          /* ✅ más alto (tabla más grande verticalmente) */
+  border-bottom: 1px solid #e8eef5;
+  border-right: 1px solid #eef2f7;
+  font-size: 14px;
+  color: #111827;
+  vertical-align: middle;
+
+  white-space: nowrap;         /* ✅ NO saltos de línea */
+  word-break: normal;          /* ✅ NO cortar palabras */
+  overflow: visible;           /* ✅ deja crecer */
+}
+
+/* Quitar borde derecho final */
+.preview-table td:last-child,
+.preview-table thead th:last-child{
+  border-right: none;
+}
+
+/* Zebra pastel */
+.preview-table tbody tr:nth-child(odd){
+  background: #f8fafc;
+}
+.preview-table tbody tr:nth-child(even){
+  background: #eef6ff;
+}
+
+/* Hover */
+.preview-table tbody tr:hover{
+  background: #eaf2ff;
+}
+
+/* Centrado para columnas numéricas */
+.cell-center{
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Fila con error */
+.preview-table tbody tr.row-bad{
+  box-shadow: inset 4px 0 0 rgba(220,38,38,0.45);
+}
+
+/* =========================
+   CONTAINER ANCHO (solo preview/importación)
+========================== */
+
+/* Reemplaza el container normal SOLO cuando se usa */
+.container-wide{
+  max-width: 1400px;      /* puedes subir a 1600 si quieres */
+  margin: 0 auto;         /* ✅ centra el bloque blanco */
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   PREVIEW IMPORTACIÓN - LAYOUT ANCHO Y ESTÉTICO
+========================== */
+
+/* En base.html tu .container es max-width:900px.
+   Este wrapper hace que el contenido pueda ser más ancho SOLO aquí. */
+.page-wide{
+  max-width: 1400px;     /* ajusta a 1600 si quieres aún más */
+  margin: 0 auto;
+}
+
+/* Card blanco grande que contiene tabla + botones */
+.preview-card{
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+}
+
+/* Card de la tabla */
+.preview-table-card{
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* ✅ Centrar la tabla horizontalmente */
+.preview-table-card{
+  display: flex;
+  justify-content: center;
+}
+
+/* Tabla: una sola línea, sin ellipsis, puede crecer */
+.preview-table{
+  width: max-content;  /* crece según contenido */
+  min-width: 100%;     /* al menos ocupa el ancho del card */
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+/* Encabezado */
+.preview-table thead th{
+  background: #1f2937;
+  color: #ffffff;
+  text-align: left;
+  padding: 14px 14px;
+  border-bottom: 1px solid #0f172a;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Celdas */
+.preview-table td{
+  padding: 14px 14px; 
+  border-bottom: 1px solid #e8eef5;
+  border-right: 1px solid #eef2f7;
+  font-size: 14px;
+  color: #111827;
+  vertical-align: middle;
+
+  white-space: nowrap;   /* ✅ 1 sola línea */
+  overflow: visible;     /* ✅ sin corte */
+  text-overflow: clip;   /* ✅ sin ... */
+}
+
+/* Quitar borde derecho final */
+.preview-table td:last-child,
+.preview-table thead th:last-child{
+  border-right: none;
+}
+
+/* Zebra pastel */
+.preview-table tbody tr:nth-child(odd){
+  background: #f8fafc;
+}
+.preview-table tbody tr:nth-child(even){
+  background: #eef6ff;
+}
+
+/* Hover */
+.preview-table tbody tr:hover{
+  background: #eaf2ff;
+}
+
+.cell-center{
+  text-align: center;
+}
+
+/* fila con error */
+.preview-table tbody tr.row-bad{
+  box-shadow: inset 4px 0 0 rgba(220,38,38,0.45);
+}
+
+/* acciones */
+.preview-actions{
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+
+/* =========================
+   PREVIEW IMPORTACIÓN - FIX RECORTE IZQUIERDO
+========================== */
+
+/* Este wrapper EXPANDE el contenido aunque base.html tenga container de 900px */
+.preview-page{
+  width: fit-content;    /* crece según contenido */
+  min-width: 100%;       /* al menos ocupa el ancho visible */
+  margin: 0 auto;        /* centra el bloque completo */
+}
+
+/* Card grande (fondo blanco) */
+.preview-card{
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+}
+
+/* Card de tabla: NO recortar */
+.preview-table-card{
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: visible;     /* ✅ clave: evita el corte */
+}
+
+/* Tabla: 1 línea, sin ... y sin wrap */
+.preview-table{
+  width: max-content;    /* crece según contenido */
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+/* Encabezado */
+.preview-table thead th{
+  background: #1f2937;
+  color: #ffffff;
+  text-align: left;
+  padding: 14px 14px;
+  border-bottom: 1px solid #0f172a;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Celdas */
+.preview-table td{
+  padding: 14px 14px;
+  border-bottom: 1px solid #e8eef5;
+  border-right: 1px solid #eef2f7;
+  font-size: 14px;
+  color: #111827;
+  vertical-align: middle;
+
+  white-space: nowrap;   /* 1 sola línea */
+  overflow: visible;     /* sin recorte */
+  text-overflow: clip;   /* sin ... */
+}
+
+.preview-table td:last-child,
+.preview-table thead th:last-child{
+  border-right: none;
+}
+
+/* Zebra pastel */
+.preview-table tbody tr:nth-child(odd){ background: #f8fafc; }
+.preview-table tbody tr:nth-child(even){ background: #eef6ff; }
+.preview-table tbody tr:hover{ background: #eaf2ff; }
+
+.cell-center{ text-align: center; }
+
+/* acciones */
+.preview-actions{
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+
+/* =========================
+   PREVIEW IMPORTACIÓN - CONTAINER ANCHO SOLO AQUÍ
+========================== */
+
+.page-preview-import .container{
+  max-width: 1400px;     /* ✅ ahora el fondo blanco contiene la tabla */
+  width: 100%;
+}
+
+/* Tabla/card */
+.preview-table-card{
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden; /* ahora sí, porque el container ya es ancho */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.preview-table{
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+/* Encabezado */
+.preview-table thead th{
+  background: #1f2937;
+  color: #ffffff;
+  text-align: left;
+  padding: 14px 14px;
+  border-bottom: 1px solid #0f172a;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Celdas */
+.preview-table td{
+  padding: 14px 14px;
+  border-bottom: 1px solid #e8eef5;
+  border-right: 1px solid #eef2f7;
+  font-size: 14px;
+  color: #111827;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.preview-table td:last-child,
+.preview-table thead th:last-child{
+  border-right: none;
+}
+
+/* Zebra pastel */
+.preview-table tbody tr:nth-child(odd){ background: #f8fafc; }
+.preview-table tbody tr:nth-child(even){ background: #eef6ff; }
+.preview-table tbody tr:hover{ background: #eaf2ff; }
+
+.cell-center{ text-align: center; }
+
+.preview-actions{
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+
+/* =========================
+   GESTIÓN ELECCIONES - DATATABLE
+========================== */
+
+.page-gestion-elecciones .container{
+  max-width: 1200px;
+}
+
+.ge-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.ge-title{
+  margin: 0;
+}
+
+.ge-table-card{
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+/* Badges */
+.ge-badge{
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.ge-badge--ok{
+  background: rgba(34,197,94,0.15);
+  color: #166534;
+  border: 1px solid rgba(34,197,94,0.35);
+}
+.ge-badge--off{
+  background: rgba(107,114,128,0.15);
+  color: #374151;
+  border: 1px solid rgba(107,114,128,0.30);
+}
+
+/* Botón */
+.ge-action-form{
+  display: inline;
+}
+.ge-btn{
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+}
+.ge-btn--danger{
+  background: #dc2626;
+  color: #fff;
+}
+.ge-btn--danger:hover{
+  background: #b91c1c;
+}
+
+.ge-muted{
+  color: #6b7280;
+}
+
+/* DataTables ajuste visual */
+.ge-table{
+  width: 100% !important;
+}
+.dataTables_wrapper .dataTables_filter input{
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 10px;
+  outline: none;
+}
+.dataTables_wrapper .dataTables_length select{
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 4px 8px;
+}

@@ -1,0 +1,13 @@
+{% extends "layout/base.html" %}
+{% block title %}Eliminar usuario{% endblock %}
+
+{% block content %}
+<h2>Eliminar usuario</h2>
+<p>¿Seguro que deseas eliminar a <strong>{{ user_obj.username }}</strong>?</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="nav-logout">Sí, eliminar</button>
+  <a href="{% url 'usuarios:listar_usuarios' %}" class="btn-certificado" style="background:#6b7280; margin-left:10px;">Cancelar</a>
+</form>
+{% endblock %}

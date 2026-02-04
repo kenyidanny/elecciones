@@ -1,0 +1,37 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static '/css/candidatos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenedor">
+    <h2>Listas con Candidatos</h2>
+
+    {# 🔴 SI NO HAY ELECCIÓN ACTIVA → MENSAJE ÚNICO #}
+    {% if not eleccion %}
+        <p>{{ mensaje|default:"No hay una elección activa en este momento." }}</p>
+
+    {% else %}
+        <p><strong>Elección activa:</strong> {{ eleccion.nombre }}</p>
+
+        {% for lista in listas %}
+            <div class="lista">
+                <h3>{{ lista.nombre }}</h3>
+
+                {% for candidato in lista.candidatos.all %}
+                    <div class="candidato">
+                        {{ candidato.cargo }} - {{ candidato.nombres }} {{ candidato.apellidos }}
+                    </div>
+                {% empty %}
+                    <p>No hay candidatos en esta lista.</p>
+                {% endfor %}
+            </div>
+        {% empty %}
+            <p>No existen listas con candidatos registrados para esta elección.</p>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}
+

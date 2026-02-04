@@ -1,0 +1,80 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Preview importación{% endblock %}
+{% block body_class %}page-preview-import{% endblock %}
+
+{% block content %}
+  <h2>Previsualización</h2>
+
+  <p class="preview-summary">
+    Total: <strong>{{ total }}</strong> —
+    OK: <strong>{{ ok_count }}</strong> —
+    Con errores: <strong>{{ bad_count }}</strong>
+  </p>
+
+  {% if not can_import %}
+    <div class="auth-alert import-alert">
+      Hay errores. Corrige el Excel y vuelve a subirlo. No se importará nada.
+    </div>
+  {% endif %}
+
+  <div class="preview-table-card">
+    <table class="preview-table">
+      <thead>
+        <tr>
+          <th>Fila</th>
+          <th>Username</th>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Email</th>
+          <th>Cédula</th>
+          <th>Teléfono</th>
+          <th>Grupo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for r in rows %}
+          <tr class="{% if not r.ok %}row-bad{% endif %}">
+            <td class="cell-center">{{ r.excel_row }}</td>
+            <td>{{ r.username }}</td>
+            <td>{{ r.first_name }}</td>
+            <td>{{ r.last_name }}</td>
+            <td>{{ r.email }}</td>
+            <td class="cell-center">{{ r.cedula }}</td>
+            <td class="cell-center">{{ r.telefono }}</td>
+            <td>
+              {{ r.grupo }}
+              {% if not r.grupo_existe and r.grupo %}
+                <span class="preview-muted">(se creará)</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if r.ok %}
+                <span class="badge badge-ok">✅ OK</span>
+              {% else %}
+                <span class="badge badge-bad">❌ {{ r.errores|join:", " }}</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="preview-actions">
+    <a href="{% url 'importacion_usuarios:subir_excel' %}" class="btn btn-secondary">
+      Subir otro Excel
+    </a>
+
+    {% if can_import %}
+      <form method="post" action="{% url 'importacion_usuarios:confirmar' %}">
+        {% csrf_token %}
+        <button type="submit" class="auth-btn preview-confirm">
+          Confirmar importación
+        </button>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}

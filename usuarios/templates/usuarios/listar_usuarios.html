@@ -1,0 +1,85 @@
+{% extends "layout/base.html" %}
+{% load static %}
+{% block title %}Usuarios{% endblock %}
+{% block container_class %}container--wide{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Usuarios registrados</h2>
+
+  <div class="page-header__actions">
+    <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-primary">
+      Crear usuario
+    </a>
+
+    <a href="{% url 'importacion_usuarios:subir_excel' %}" class="btn btn-success">
+      Importar Excel
+    </a>
+  </div>
+</div>
+
+<div class="dt-wrapper">   {# ⬅️ contenedor especial #}
+  <table id="tablaUsuarios" class="display dt-table">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Nombres</th>
+        <th>Apellidos</th>
+        <th>Email</th>
+        <th>Cédula</th>
+        <th>Teléfono</th>
+        <th>Grupo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in usuarios %}
+      <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.first_name }}</td>
+        <td>{{ u.last_name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.perfil.cedula|default:"" }}</td>
+        <td>{{ u.perfil.telefono|default:"" }}</td>
+        <td>{{ u.groups.first.name|default:"" }}</td>
+        <td class="dt-actions">
+          <a class="dt-btn dt-btn-edit" href="{% url 'usuarios:editar_usuario' u.id %}">Editar</a>
+          <form method="post" action="{% url 'usuarios:eliminar_usuario' u.id %}" class="dt-inline-form">
+            {% csrf_token %}
+            <button type="submit" class="dt-btn dt-btn-del"
+              onclick="return confirm('¿Eliminar este usuario?');">
+              Eliminar
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- jQuery + DataTables -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
+
+<script>
+  $(function () {
+    new DataTable('#tablaUsuarios', {
+      pageLength: 10,
+      lengthMenu: [10, 25, 50, 100],
+      order: [[0, 'asc']],
+      language: {
+        search: "Buscar:",
+        lengthMenu: "Mostrar _MENU_",
+        info: "Mostrando _START_ a _END_ de _TOTAL_",
+        paginate: { previous: "Anterior", next: "Siguiente" },
+        zeroRecords: "No se encontraron registros",
+      }
+    });
+  });
+</script>
+{% endblock %}

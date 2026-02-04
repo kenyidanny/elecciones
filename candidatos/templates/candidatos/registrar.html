@@ -1,0 +1,26 @@
+{% extends "layout/base.html" %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/candidatos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contenedor">
+    <h2>Registrar Candidato</h2>
+
+    <p>
+        <strong>Elección activa:</strong>
+        {{ eleccion.nombre }}
+    </p>
+
+    <div class="form-box">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Guardar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
